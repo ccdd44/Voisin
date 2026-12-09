@@ -1,1 +1,721 @@
+/* =====================================================================
+   LE PIED BASQUE – feuille de style unique du site
+   R1.02 Mini-projet – Groupe TP 1
 
+   Charte graphique (couleurs) :
+     noir          #111111  textes, titres, footer, boutons principaux
+     blanc chaux   #F7F4EE  fond des pages et du header
+     sable         #E6E0D4  photos, bordures, zones secondaires
+     gris          #5E5E5E  textes secondaires
+     rouge basque  #C8102E  logo, prix, alertes, survol des liens
+     vert basque   #00703C  badge « Vendeur certifié »
+   Polices : Anton (titres, secours Impact) et Inter (textes, secours Arial),
+   toujours suivies d'une famille générique (Opquast BP180).
+   Tailles de police en em, taille variable (Opquast BP177) : 1em = 16px.
+
+   Plan du fichier :
+     1. Réglages généraux
+     2. Éléments communs
+        2.1 Header ........................ Evan LAVAL
+        2.2 Carte produit ................. Evan LAVAL
+        2.3 Logo et footer ................ Yassine EL JAMGHILI (provisoire)
+        2.4 Fil d'Ariane et badges ........ Léo GRIFFEILLE (provisoire)
+     3. Écrans
+        3.1 Catalogue ..................... Evan LAVAL
+     4. Responsive (tablette et téléphone)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. RÉGLAGES GÉNÉRAUX
+   ===================================================================== */
+
+/* page entière : fond blanc chaux, police des textes */
+body {
+    margin: 0;
+    background-color: #F7F4EE;
+    color: #111111;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1em;
+}
+
+/* titres : police d'affiche, en majuscules */
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+/* suppression des marges et puces par défaut */
+p,
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style-type: none;
+}
+
+/* liens : ordre LVHA (link, visited, hover, active) */
+a:link {
+    color: #111111;
+    text-decoration: none;
+}
+
+a:visited {
+    color: #111111;
+}
+
+a:hover {
+    color: #C8102E;
+}
+
+a:active {
+    color: #C8102E;
+}
+
+
+/* =====================================================================
+   2. ÉLÉMENTS COMMUNS
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   2.1 HEADER – Evan LAVAL
+   boîte flexible : logo | menu | barre de recherche | compte et panier
+   --------------------------------------------------------------------- */
+.entete {
+    display: flex;
+    align-items: center;
+    height: 88px;
+    box-sizing: border-box;
+    padding: 0 40px;
+    background-color: #F7F4EE;
+    border-bottom: 1px solid #E6E0D4;
+}
+
+/* espace de 28px entre les blocs du header */
+.entete .logo,
+.menu-principal,
+.recherche {
+    margin-right: 28px;
+}
+
+/* menu principal : pilule blanche contenant les trois liens */
+.menu-principal ul {
+    display: flex;
+    padding: 6px;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-radius: 999px;
+}
+
+.menu-principal li {
+    margin: 0 2px;
+}
+
+.menu-principal a {
+    display: block;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.875em;
+    font-weight: 500;
+}
+
+/* page courante : pilule noire */
+.menu-principal a.actif {
+    background-color: #111111;
+    color: #F7F4EE;
+}
+
+/* barre de recherche : grandit pour occuper toute la place restante */
+.recherche {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 18px;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-radius: 999px;
+}
+
+.recherche img {
+    margin-right: 10px;
+}
+
+.recherche input {
+    flex-grow: 1;
+    border: none;
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.875em;
+}
+
+/* icônes compte et panier : ronds de 48px */
+.icones-entete {
+    display: flex;
+}
+
+.icones-entete li {
+    margin-left: 10px;
+}
+
+.bouton-icone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-radius: 50%;
+}
+
+.bouton-icone-noir {
+    background-color: #111111;
+    border-color: #111111;
+}
+
+/* pastille rouge : nombre d'articles dans le panier, placée en haut à droite */
+.pastille {
+    position: absolute;
+    top: -4px;
+    left: 32px;
+    padding: 1px 6px;
+    background-color: #C8102E;
+    color: #F7F4EE;
+    border-radius: 999px;
+    font-size: 0.6875em;
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------------------
+   2.2 CARTE PRODUIT – Evan LAVAL
+   boîte flexible en colonne : photo | badge | nom | détails | prix + favori
+   --------------------------------------------------------------------- */
+.carte-produit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 12px 14px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-radius: 16px;
+}
+
+/* espace de 8px entre les éléments de la carte */
+.carte-photo,
+.carte-produit .badge,
+.carte-nom,
+.carte-details {
+    margin-bottom: 8px;
+}
+
+/* emplacement de la photo de la paire */
+.carte-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 190px;
+    background-color: #E6E0D4;
+    border-radius: 12px;
+    color: #5E5E5E;
+    font-size: 0.75em;
+    font-weight: 500;
+}
+
+/* le nom de la paire est un titre mais garde la police des textes */
+.carte-nom {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.9375em;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.carte-details {
+    color: #5E5E5E;
+    font-size: 0.8125em;
+}
+
+/* ligne du bas : prix à gauche, favori à droite */
+.carte-bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.carte-prix {
+    color: #C8102E;
+    font-size: 1.0625em;
+    font-weight: 600;
+}
+
+.bouton-favori {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.bouton-favori:hover {
+    border-color: #C8102E;
+}
+
+
+/* ---------------------------------------------------------------------
+   2.3 LOGO ET FOOTER – Yassine EL JAMGHILI
+   version provisoire : à remplacer par le code de Yassine
+   --------------------------------------------------------------------- */
+.logo {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 1.875em;
+    white-space: nowrap;
+}
+
+.logo-rouge {
+    color: #C8102E;
+}
+
+.pied-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 120px;
+    box-sizing: border-box;
+    padding: 0 40px;
+    background-color: #111111;
+    color: #F7F4EE;
+}
+
+.logo-pied {
+    font-size: 1.625em;
+}
+
+/* sur fond noir, le rouge est éclairci pour garder un contraste suffisant */
+.logo-pied .logo-rouge {
+    color: #FF4D63;
+}
+
+.liens-pied {
+    display: flex;
+    font-size: 0.8125em;
+}
+
+.liens-pied li {
+    margin-left: 28px;
+}
+
+
+/* ---------------------------------------------------------------------
+   2.4 FIL D'ARIANE ET BADGES – Léo GRIFFEILLE
+   version provisoire : à remplacer par le code de Léo
+   --------------------------------------------------------------------- */
+.fil-ariane {
+    margin-bottom: 24px;
+}
+
+.fil-ariane ol {
+    display: flex;
+    font-size: 0.8125em;
+}
+
+.fil-ariane a:link {
+    color: #5E5E5E;
+}
+
+.fil-ariane a:visited {
+    color: #5E5E5E;
+}
+
+.fil-ariane a:hover {
+    color: #C8102E;
+}
+
+.fil-ariane a:active {
+    color: #C8102E;
+}
+
+/* chevron entre deux niveaux du fil d'Ariane */
+.separateur {
+    padding: 0 12px;
+    color: #5E5E5E;
+}
+
+/* badges : pilule avec texte, la couleur n'est jamais le seul indicateur */
+.badge {
+    display: flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.6875em;
+    font-weight: 600;
+}
+
+.badge img {
+    margin-right: 5px;
+}
+
+.badge-certifie {
+    background-color: #00703C;
+    color: #FFFFFF;
+}
+
+.badge-particulier {
+    background-color: #FFFFFF;
+    border: 1px solid #5E5E5E;
+    color: #5E5E5E;
+}
+
+
+/* =====================================================================
+   3. ÉCRANS
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   3.1 CATALOGUE – Evan LAVAL
+   grille de 2 colonnes : filtres (280px) | zone principale (reste)
+   --------------------------------------------------------------------- */
+.contenu {
+    padding: 24px 40px 48px;
+}
+
+.catalogue {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+}
+
+/* la zone principale est écrite avant les filtres dans le html (le h1
+   arrive ainsi avant les h2) mais elle est placée dans la 2e colonne */
+.resultats {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 32px;
+}
+
+.filtres {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 20px;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E0D4;
+    border-radius: 16px;
+}
+
+/* --- barre latérale des filtres --- */
+.filtres h2 {
+    font-size: 1.5em;
+}
+
+.filtres fieldset {
+    margin: 22px 0 0;
+    padding: 0;
+    border: none;
+}
+
+.filtres legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 0.875em;
+    font-weight: 600;
+}
+
+/* une option = case ou bouton radio + libellé */
+.option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.875em;
+}
+
+.option input {
+    width: 16px;
+    height: 16px;
+    margin: 0 10px 0 0;
+}
+
+/* tailles : pastilles de 48 x 36px, quatre par ligne */
+.tailles {
+    display: flex;
+    flex-wrap: wrap;
+    width: 240px;
+}
+
+.tailles li {
+    margin: 0 8px 8px 0;
+}
+
+.taille {
+    width: 48px;
+    height: 36px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #E6E0D4;
+    border-radius: 999px;
+    color: #111111;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.8125em;
+    cursor: pointer;
+}
+
+.taille:hover {
+    border-color: #111111;
+}
+
+/* taille choisie : pastille noire */
+.taille-choisie {
+    background-color: #111111;
+    border-color: #111111;
+    color: #F7F4EE;
+}
+
+/* prix : deux glissières, minimum et maximum */
+.prix-ligne {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.8125em;
+}
+
+.prix-ligne input {
+    width: 100%;
+    margin: 0;
+}
+
+.prix-valeurs {
+    display: flex;
+    justify-content: space-between;
+    color: #5E5E5E;
+    font-size: 0.8125em;
+}
+
+/* bouton réinitialiser présenté comme un lien rouge souligné */
+.lien-reinitialiser {
+    margin-top: 12px;
+    padding: 0;
+    background-color: #FFFFFF;
+    border: none;
+    color: #C8102E;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.8125em;
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* --- zone principale : titre, tri, grille, pagination --- */
+.resultats-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.resultats h1 {
+    font-size: 2.75em;
+}
+
+.resultats-nombre {
+    color: #5E5E5E;
+    font-size: 0.875em;
+}
+
+.liste-tri {
+    width: 220px;
+    height: 40px;
+    padding: 0 14px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #E6E0D4;
+    border-radius: 999px;
+    color: #111111;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.875em;
+}
+
+/* grille des cartes : 4 colonnes de 248px, espace réparti entre elles */
+.grille-produits {
+    display: grid;
+    grid-template-columns: repeat(4, 248px);
+    justify-content: space-between;
+}
+
+.grille-produits .carte-produit {
+    margin-bottom: 20px;
+}
+
+/* pagination : ronds de 40px centrés */
+.pagination ul {
+    display: flex;
+    justify-content: center;
+}
+
+.pagination li {
+    margin: 0 4px;
+}
+
+.page-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 1.5px solid #E6E0D4;
+    border-radius: 50%;
+    font-size: 0.875em;
+}
+
+/* page courante : rond noir */
+.pagination a.page-active {
+    background-color: #111111;
+    border-color: #111111;
+    color: #F7F4EE;
+}
+
+/* --- extension 2.A : aucune paire ne correspond --- */
+.message-alerte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 48px 24px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #C8102E;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.message-alerte img,
+.message-alerte-titre {
+    margin-bottom: 12px;
+}
+
+.message-alerte-titre {
+    font-size: 1.375em;
+    font-weight: 600;
+}
+
+.message-alerte-texte {
+    color: #5E5E5E;
+    font-size: 0.875em;
+}
+
+.titre-similaires {
+    margin-bottom: 20px;
+    font-size: 1.625em;
+}
+
+
+/* =====================================================================
+   4. RESPONSIVE
+   ===================================================================== */
+
+/* tablette et petit ordinateur : 3 cartes par ligne */
+@media (max-width: 1350px) {
+    .grille-produits {
+        grid-template-columns: repeat(3, 32%);
+    }
+}
+
+/* téléphone */
+@media (max-width: 800px) {
+
+    /* header : logo et icônes sur la 1re ligne, menu puis recherche dessous */
+    .entete {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 16px;
+    }
+
+    .entete .logo {
+        margin-right: 0;
+    }
+
+    .icones-entete {
+        margin-left: auto;
+    }
+
+    .menu-principal {
+        order: 3;
+        margin: 12px 0;
+    }
+
+    .recherche {
+        order: 4;
+        flex-basis: 100%;
+        margin-right: 0;
+    }
+
+    .contenu {
+        padding: 16px 16px 32px;
+    }
+
+    /* une seule colonne : les filtres passent au-dessus des résultats */
+    .catalogue {
+        grid-template-columns: 1fr;
+    }
+
+    .filtres {
+        grid-row: 1;
+        margin-bottom: 24px;
+    }
+
+    .resultats {
+        grid-column: 1;
+        grid-row: 2;
+        margin-left: 0;
+    }
+
+    .resultats-entete {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .liste-tri {
+        margin-top: 12px;
+    }
+
+    /* deux cartes par ligne */
+    .grille-produits {
+        grid-template-columns: repeat(2, 48%);
+    }
+
+    /* footer : logo au-dessus des liens */
+    .pied-page {
+        flex-direction: column;
+        justify-content: center;
+        height: auto;
+        padding: 24px 16px;
+    }
+
+    .liens-pied {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    .liens-pied li {
+        margin: 0 8px;
+    }
+}

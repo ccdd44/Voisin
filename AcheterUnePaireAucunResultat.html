@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <!-- gestion des accents -->
+    <meta charset="UTF-8">
+    <!-- zone d'affichage adaptée à la largeur de l'appareil (responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- titre affiché dans l'onglet du navigateur -->
+    <title>Catalogue, aucun résultat – Le Pied Basque</title>
+    <!-- polices Google Fonts de la charte graphique : Anton (titres) et Inter (textes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- unique feuille de style du site -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===================================================== -->
+    <!-- HEADER (élément commun – Evan LAVAL)                  -->
+    <!-- ===================================================== -->
+    <header class="entete">
+        <!-- logo (élément commun – Yassine EL JAMGHILI) : lien vers la page d'accueil -->
+        <a href="index.html" class="logo" title="Retour à la page d'accueil">LE PIED <span class="logo-rouge">BASQUE</span></a>
+
+        <!-- menu principal -->
+        <nav aria-label="Menu principal" class="menu-principal">
+            <ul>
+                <li><a href="AcheterUnePaire.html" class="actif" aria-current="page">Acheter</a></li>
+                <li><a href="RevendreSaPaire.html">Vendre</a></li>
+                <li><a href="AcheterUnePaire.html#filtre-marque">Marques</a></li>
+            </ul>
+        </nav>
+
+        <!-- moteur de recherche interne -->
+        <form role="search" action="AcheterUnePaire.html" class="recherche">
+            <img src="images/icones/recherche.svg" alt="" width="18" height="18">
+            <input type="search" name="recherche" placeholder="Rechercher une paire, une marque…" aria-label="Rechercher une paire ou une marque">
+        </form>
+
+        <!-- accès au compte et au panier -->
+        <ul class="icones-entete">
+            <li>
+                <a href="creersonprofil.html" class="bouton-icone" title="Mon compte">
+                    <img src="images/icones/compte.svg" alt="Mon compte" width="20" height="20">
+                </a>
+            </li>
+            <li>
+                <!-- le panier n'est pas un lien : la page Panier ne fait pas partie des écrans programmés (Opquast BP158) -->
+                <span class="bouton-icone bouton-icone-noir">
+                    <img src="images/icones/panier.svg" alt="Panier : 2 articles" width="20" height="20">
+                    <span class="pastille" aria-hidden="true">2</span>
+                </span>
+            </li>
+        </ul>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- CONTENU DE L'ÉCRAN CATALOGUE (Evan LAVAL)             -->
+    <!-- Scénario 1 : Acheter une paire, extension 2.A        -->
+    <!-- (aucune paire ne correspond à la recherche)           -->
+    <!-- ===================================================== -->
+    <main class="contenu">
+        <!-- fil d'Ariane (élément commun – Léo GRIFFEILLE) -->
+        <nav aria-label="Fil d'Ariane" class="fil-ariane">
+            <ol>
+                <li><a href="index.html">Page d'accueil</a><span class="separateur" aria-hidden="true">&gt;</span></li>
+                <li><span class="fil-courant" aria-current="page">Catalogue</span></li>
+            </ol>
+        </nav>
+
+        <div class="catalogue">
+            <!-- zone principale : placée en premier dans le code pour que le h1 précède les h2 -->
+            <section class="resultats" aria-labelledby="titre-catalogue">
+                <!-- titre et tri -->
+                <div class="resultats-entete">
+                    <div>
+                        <h1 id="titre-catalogue">Catalogue</h1>
+                        <p class="resultats-nombre">0 paire ne correspond à ta recherche</p>
+                    </div>
+                    <select name="tri" class="liste-tri" aria-label="Trier les paires">
+                        <option value="nouveautes">Trier par : nouveautés</option>
+                        <option value="prix-croissant">Trier par : prix croissant</option>
+                        <option value="prix-decroissant">Trier par : prix décroissant</option>
+                    </select>
+                </div>
+
+                <!-- extension 2.A.1 : message d'alerte, toujours accompagné d'une icône et d'un texte -->
+                <div class="message-alerte" role="status">
+                    <img src="images/icones/alerte.svg" alt="" width="32" height="32">
+                    <p class="message-alerte-titre">Aucune paire ne correspond à ta recherche</p>
+                    <p class="message-alerte-texte">Modifie ta recherche ou tes filtres, ou découvre des paires similaires.</p>
+                </div>
+
+                <!-- paires similaires proposées par le système (extension 2.A.1) -->
+                <h2 class="titre-similaires">Paires similaires</h2>
+                <div class="grille-produits">
+                    <article class="carte-produit">
+                        <div class="carte-photo" aria-hidden="true">Photo</div>
+                        <p class="badge badge-certifie"><img src="images/icones/coche.svg" alt="" width="11" height="11">Vendeur certifié</p>
+                        <h3 class="carte-nom">Mendi Runner 01</h3>
+                        <p class="carte-details">Taille 42 · Neuf</p>
+                        <div class="carte-bas">
+                            <p class="carte-prix">129,90 €</p>
+                            <button type="button" class="bouton-favori" title="Ajouter aux favoris">
+                                <img src="images/icones/favori.svg" alt="Ajouter Mendi Runner 01 aux favoris" width="16" height="16">
+                            </button>
+                        </div>
+                    </article>
+                    <article class="carte-produit">
+                        <div class="carte-photo" aria-hidden="true">Photo</div>
+                        <p class="badge badge-particulier">Particulier</p>
+                        <h3 class="carte-nom">Itsaso Court Classic</h3>
+                        <p class="carte-details">Taille 43 · Très bon état</p>
+                        <div class="carte-bas">
+                            <p class="carte-prix">64,00 €</p>
+                            <button type="button" class="bouton-favori" title="Ajouter aux favoris">
+                                <img src="images/icones/favori.svg" alt="Ajouter Itsaso Court Classic aux favoris" width="16" height="16">
+                            </button>
+                        </div>
+                    </article>
+                    <article class="carte-produit">
+                        <div class="carte-photo" aria-hidden="true">Photo</div>
+                        <p class="badge badge-certifie"><img src="images/icones/coche.svg" alt="" width="11" height="11">Vendeur certifié</p>
+                        <h3 class="carte-nom">Larrun Trail Mid</h3>
+                        <p class="carte-details">Taille 41 · Neuf</p>
+                        <div class="carte-bas">
+                            <p class="carte-prix">149,00 €</p>
+                            <button type="button" class="bouton-favori" title="Ajouter aux favoris">
+                                <img src="images/icones/favori.svg" alt="Ajouter Larrun Trail Mid aux favoris" width="16" height="16">
+                            </button>
+                        </div>
+                    </article>
+                    <article class="carte-produit">
+                        <div class="carte-photo" aria-hidden="true">Photo</div>
+                        <p class="badge badge-particulier">Particulier</p>
+                        <h3 class="carte-nom">Haizea Street Low</h3>
+                        <p class="carte-details">Taille 44 · Bon état</p>
+                        <div class="carte-bas">
+                            <p class="carte-prix">48,00 €</p>
+                            <button type="button" class="bouton-favori" title="Ajouter aux favoris">
+                                <img src="images/icones/favori.svg" alt="Ajouter Haizea Street Low aux favoris" width="16" height="16">
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- barre latérale des filtres (opérations 3 à 6) -->
+            <aside class="filtres" aria-labelledby="titre-filtres">
+                <h2 id="titre-filtres">Filtres</h2>
+                <form action="AcheterUnePaire.html" class="filtres-formulaire">
+                    <!-- type de vendeur : choix exclusif, donc boutons radio (opération 3) -->
+                    <fieldset>
+                        <legend>Type de vendeur</legend>
+                        <p class="option"><input type="radio" id="vendeur-tous" name="vendeur" value="tous" checked><label for="vendeur-tous">Tous</label></p>
+                        <p class="option"><input type="radio" id="vendeur-certifie" name="vendeur" value="certifie"><label for="vendeur-certifie">Marque certifiée</label></p>
+                        <p class="option"><input type="radio" id="vendeur-particulier" name="vendeur" value="particulier"><label for="vendeur-particulier">Particulier</label></p>
+                    </fieldset>
+
+                    <!-- marque : choix multiples, donc cases à cocher (opération 5) -->
+                    <fieldset id="filtre-marque">
+                        <legend>Marque</legend>
+                        <p class="option"><input type="checkbox" id="marque-1" name="marque" value="1"><label for="marque-1">Marque 1</label></p>
+                        <p class="option"><input type="checkbox" id="marque-2" name="marque" value="2"><label for="marque-2">Marque 2</label></p>
+                        <p class="option"><input type="checkbox" id="marque-3" name="marque" value="3"><label for="marque-3">Marque 3</label></p>
+                        <p class="option"><input type="checkbox" id="marque-4" name="marque" value="4"><label for="marque-4">Marque 4</label></p>
+                    </fieldset>
+
+                    <!-- taille : cases à cocher affichées sous forme de pastilles (opération 5) -->
+                    <fieldset>
+                        <legend>Taille (EU)</legend>
+                        <ul class="tailles">
+                            <li><button type="button" class="taille" aria-pressed="false">39</button></li>
+                            <li><button type="button" class="taille" aria-pressed="false">40</button></li>
+                            <li><button type="button" class="taille" aria-pressed="false">41</button></li>
+                            <li><button type="button" class="taille taille-choisie" aria-pressed="true">42</button></li>
+                            <li><button type="button" class="taille" aria-pressed="false">43</button></li>
+                            <li><button type="button" class="taille" aria-pressed="false">44</button></li>
+                            <li><button type="button" class="taille" aria-pressed="false">45</button></li>
+                        </ul>
+                    </fieldset>
+
+                    <!-- prix : valeurs numériques, donc glissières (opération 5) -->
+                    <fieldset>
+                        <legend>Prix</legend>
+                        <p class="prix-ligne">
+                            <label for="prix-min">Minimum</label>
+                            <input type="range" id="prix-min" name="prix-min" min="30" max="180" step="5" value="45">
+                        </p>
+                        <p class="prix-ligne">
+                            <label for="prix-max">Maximum</label>
+                            <input type="range" id="prix-max" name="prix-max" min="30" max="180" step="5" value="160">
+                        </p>
+                        <p class="prix-valeurs"><span>30 €</span><span>180 €</span></p>
+                    </fieldset>
+
+                    <!-- état : choix multiples, donc cases à cocher (opération 5) -->
+                    <fieldset>
+                        <legend>État</legend>
+                        <p class="option"><input type="checkbox" id="etat-neuf" name="etat" value="neuf" checked><label for="etat-neuf">Neuf</label></p>
+                        <p class="option"><input type="checkbox" id="etat-occasion" name="etat" value="occasion"><label for="etat-occasion">Occasion</label></p>
+                    </fieldset>
+
+                    <!-- remise à zéro de tous les filtres -->
+                    <button type="reset" class="lien-reinitialiser">Réinitialiser</button>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER (élément commun – Yassine EL JAMGHILI)         -->
+    <!-- version provisoire en attendant son code              -->
+    <!-- ===================================================== -->
+    <footer class="pied-page">
+        <p class="logo logo-pied">LE PIED <span class="logo-rouge">BASQUE</span></p>
+        <ul class="liens-pied">
+            <li>Aide</li>
+            <li>Contact</li>
+            <li>Mentions légales</li>
+            <li>Réseaux sociaux</li>
+        </ul>
+    </footer>
+</body>
+
+</html>
