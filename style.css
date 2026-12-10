@@ -18,7 +18,7 @@
      2. Éléments communs
         2.1 Header ........................ Evan LAVAL
         2.2 Carte produit ................. Evan LAVAL
-        2.3 Logo et footer ................ Yassine EL JAMGHILI (provisoire)
+        2.3 Logo et footer ................ Yassine EL JAMGHILI
         2.4 Fil d'Ariane et badges ........ Léo GRIFFEILLE (provisoire)
      3. Écrans
         3.1 Catalogue ..................... Evan LAVAL
@@ -37,6 +37,11 @@ body {
     color: #111111;
     font-family: "Inter", Arial, sans-serif;
     font-size: 1em;
+
+    /* page en colonne, au moins aussi haute que l'écran */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* titres : police d'affiche, en majuscules */
@@ -305,6 +310,8 @@ a:active {
     padding: 0 40px;
     background-color: #111111;
     color: #F7F4EE;
+    /* pousse le footer en bas de la page */
+    margin-top: auto;
 }
 
 .logo-pied {
