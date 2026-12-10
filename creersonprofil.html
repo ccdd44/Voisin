@@ -1,50 +1,75 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+    <!-- gestion des accents -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Créer un compte - Le Pied Basque</title>
+    <!-- zone d'affichage adaptée à la largeur de l'appareil (responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- titre affiché dans l'onglet du navigateur -->
+    <title>Créer un compte – Le Pied Basque</title>
+    <!-- polices Google Fonts de la charte graphique : Anton (titres) et Inter (textes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- unique feuille de style du site -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-
-    <!-- En-tête : logo, menu, recherche, compte et panier -->
+    <!-- ===================================================== -->
+    <!-- HEADER (élément commun – Evan LAVAL)                  -->
+    <!-- ===================================================== -->
     <header class="entete">
-        <a href="#" class="logo">LE PIED <span class="logo-rouge">BASQUE</span></a>
+        <!-- logo (élément commun – Yassine EL JAMGHILI) : lien vers la page d'accueil -->
+        <a href="index.html" class="logo" title="Retour à la page d'accueil">LE PIED <span class="logo-rouge">BASQUE</span></a>
 
-        <nav class="menu-principal">
+        <!-- menu principal -->
+        <nav aria-label="Menu principal" class="menu-principal">
             <ul>
-                <li><a href="#" class="actif">Acheter</a></li>
-                <li><a href="#">Vendre</a></li>
-                <li><a href="#">Marques</a></li>
+                <li><a href="AcheterUnePaire.html" class="actif">Acheter</a></li>
+                <li><a href="RevendreSaPaire.html">Vendre</a></li>
+                <li><a href="AcheterUnePaire.html#filtre-marque">Marques</a></li>
             </ul>
         </nav>
 
-        <form class="recherche" action="#" method="get">
-            <img src="loupe.svg" alt="" width="18" height="18">
-            <input type="search" name="recherche" placeholder="Rechercher une paire, une marque..." aria-label="Rechercher une paire, une marque">
+        <!-- moteur de recherche interne -->
+        <form role="search" action="AcheterUnePaire.html" class="recherche">
+            <img src="images/icones/recherche.svg" alt="" width="18" height="18">
+            <input type="search" name="recherche" placeholder="Rechercher une paire, une marque…" aria-label="Rechercher une paire ou une marque">
         </form>
 
+        <!-- accès au compte et au panier -->
         <ul class="icones-entete">
             <li>
-                <a href="#" class="bouton-icone">
-                    <img src="compte.svg" alt="Mon compte" width="20" height="20">
+                <a href="creersonprofil.html" class="bouton-icone" title="Mon compte">
+                    <img src="images/icones/compte.svg" alt="Mon compte" width="20" height="20">
                 </a>
             </li>
             <li>
-                <a href="#" class="bouton-icone bouton-icone-noir">
-                    <img src="panier.svg" alt="Mon panier, articles :" width="20" height="20">
-                    <span class="pastille">2</span>
-                </a>
+                <!-- le panier n'est pas un lien : la page Panier ne fait pas partie des écrans programmés (Opquast BP158) -->
+                <span class="bouton-icone bouton-icone-noir">
+                    <img src="images/icones/panier.svg" alt="Panier : 2 articles" width="20" height="20">
+                    <span class="pastille" aria-hidden="true">2</span>
+                </span>
             </li>
         </ul>
     </header>
 
-    <!-- Contenu : formulaire de création de compte -->
+    <!-- ===================================================== -->
+    <!-- CONTENU DE L'ÉCRAN CRÉER UN COMPTE (Yassine EL JAMGHILI) -->
+    <!-- ===================================================== -->
     <main class="contenu">
+        <!-- fil d'Ariane (élément commun – Léo GRIFFEILLE) -->
+        <nav aria-label="Fil d'Ariane" class="fil-ariane">
+            <ol>
+                <li><a href="index.html">Page d'accueil</a><span class="separateur" aria-hidden="true">&gt;</span></li>
+                <li><span class="fil-courant" aria-current="page">Créer un compte</span></li>
+            </ol>
+        </nav>
+
         <h1>Créer un compte</h1>
-        <p>Renseignez vos informations pour ouvrir votre compte</p>
+        <p>Renseignez vos informations pour ouvrir votre compte. Tous les champs sont obligatoires.</p>
         <br>
 
         <form action="#" method="post">
@@ -72,11 +97,11 @@
         </form>
     </main>
 
-    <!-- Pied de page -->
+    <!-- ===================================================== -->
+    <!-- FOOTER (élément commun – Yassine EL JAMGHILI)         -->
+    <!-- ===================================================== -->
     <footer class="pied-page">
         <p class="logo logo-pied">LE PIED <span class="logo-rouge">BASQUE</span></p>
-
-        <!-- liens sans href pour l'instant : avec href, ils seraient noirs sur fond noir -->
         <ul class="liens-pied">
             <li><a>Aide</a></li>
             <li><a>Contact</a></li>
@@ -84,6 +109,6 @@
             <li><a>Réseaux sociaux</a></li>
         </ul>
     </footer>
-
 </body>
+
 </html>
