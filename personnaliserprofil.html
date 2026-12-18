@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- gestion des accents -->
+    <meta charset="UTF-8">
+    <!-- zone d'affichage adaptée à la largeur de l'appareil (responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- titre affiché dans l'onglet du navigateur -->
+    <title>Personnaliser mon profil – Le Pied Basque</title>
+    <!-- polices Google Fonts de la charte graphique : Anton (titres) et Inter (textes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- unique feuille de style du site -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===================================================== -->
+    <!-- HEADER (élément commun – Evan LAVAL)                  -->
+    <!-- ===================================================== -->
+    <header class="entete">
+        <!-- logo (élément commun – Yassine EL JAMGHILI) : lien vers la page d'accueil -->
+        <a href="index.html" class="logo" title="Retour à la page d'accueil">LE PIED <span class="logo-rouge">BASQUE</span></a>
+
+        <!-- menu principal -->
+        <nav aria-label="Menu principal" class="menu-principal">
+            <ul>
+                <li><a href="AcheterUnePaire.html" class="actif">Acheter</a></li>
+                <li><a href="RevendreSaPaire.html">Vendre</a></li>
+                <li><a href="AcheterUnePaire.html#filtre-marque">Marques</a></li>
+            </ul>
+        </nav>
+
+        <!-- moteur de recherche interne -->
+        <form role="search" action="AcheterUnePaire.html" class="recherche">
+            <img src="images/icones/recherche.svg" alt="" width="18" height="18">
+            <input type="search" name="recherche" placeholder="Rechercher une paire, une marque…" aria-label="Rechercher une paire ou une marque">
+        </form>
+
+        <!-- accès au compte et au panier -->
+        <ul class="icones-entete">
+            <li>
+                <a href="creersonprofil.html" class="bouton-icone" title="Mon compte">
+                    <img src="images/icones/compte.svg" alt="Mon compte" width="20" height="20">
+                </a>
+            </li>
+            <li>
+                <!-- le panier n'est pas un lien : la page Panier ne fait pas partie des écrans programmés (Opquast BP158) -->
+                <span class="bouton-icone bouton-icone-noir">
+                    <img src="images/icones/panier.svg" alt="Panier : 2 articles" width="20" height="20">
+                    <span class="pastille" aria-hidden="true">2</span>
+                </span>
+            </li>
+        </ul>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- CONTENU DE L'ÉCRAN PERSONNALISER MON PROFIL (Yassine EL JAMGHILI) -->
+    <!-- ===================================================== -->
+    <main class="contenu">
+        <!-- fil d'Ariane (élément commun – Léo GRIFFEILLE) -->
+        <nav aria-label="Fil d'Ariane" class="fil-ariane">
+            <ol>
+                <li><a href="index.html">Page d'accueil</a><span class="separateur" aria-hidden="true">&gt;</span></li>
+                <li><a href="creersonprofil.html">Créer un compte</a><span class="separateur" aria-hidden="true">&gt;</span></li>
+                <li><span class="fil-courant" aria-current="page">Personnaliser mon profil</span></li>
+            </ol>
+        </nav>
+
+        <!-- bloc centré : titre, texte et formulaire -->
+        <div class="compte">
+            <h1>Personnaliser mon profil</h1>
+            <p>Ces informations permettent d'adapter les recommandations.</p>
+            <br>
+
+            <form action="AcheterUnePaire.html" method="get">
+                <p>
+                    <label for="pseudo">Pseudo</label><br>
+                    <input type="text" id="pseudo" name="pseudo" placeholder="Jojo_64" autocomplete="nickname">
+                </p>
+                <br>
+
+                <!-- pointure : un seul choix possible, donc boutons radio -->
+                <fieldset>
+                    <legend>Pointure</legend>
+                    <!-- 4 rectangles par ligne : la mise en forme est dans le CSS (3.2) -->
+                    <ul class="pointures">
+                        <li><input type="radio" id="pointure-38" name="pointure" value="38"><label for="pointure-38">38</label></li>
+                        <li><input type="radio" id="pointure-39" name="pointure" value="39"><label for="pointure-39">39</label></li>
+                        <li><input type="radio" id="pointure-40" name="pointure" value="40"><label for="pointure-40">40</label></li>
+                        <li><input type="radio" id="pointure-41" name="pointure" value="41"><label for="pointure-41">41</label></li>
+                        <li><input type="radio" id="pointure-42" name="pointure" value="42"><label for="pointure-42">42</label></li>
+                        <li><input type="radio" id="pointure-43" name="pointure" value="43"><label for="pointure-43">43</label></li>
+                        <li><input type="radio" id="pointure-44" name="pointure" value="44"><label for="pointure-44">44</label></li>
+                        <li><input type="radio" id="pointure-45" name="pointure" value="45"><label for="pointure-45">45</label></li>
+                    </ul>
+                </fieldset>
+                <br>
+
+                <p>
+                    <button type="submit">Continuer</button>
+                    <a href="AcheterUnePaire.html">Reporter les modifications</a>
+                </p>
+                <br>
+
+                <!-- photos décoratives : alt vide -->
+                <img src="https://media.istockphoto.com/id/1941360741/photo/woman-hands-packing-beige-shoes-on-heels-into-plastic-box-for-comfortable-storage-organize.jpg?s=612x612&w=0&k=20&c=4k8Bsj5yiko3ZmEHsqFPmrwk6_DWsoPiKz48hKyi3yA=" alt="" width="340" height="170">
+                <img src="https://media.istockphoto.com/id/1338637901/fr/photo/mode-chaussure-de-baskets-en-cuir-blanc-en-l%C3%A9vitation-sur-le-fond-rose-et-orange.jpg?s=612x612&w=0&k=20&c=PhjFvAdMGzZ0AmQyUOka7kwIX2SMuwsnhJz2hf4j09k=" alt="" width="340" height="170">
+            </form>
+        </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER (élément commun – Yassine EL JAMGHILI)         -->
+    <!-- ===================================================== -->
+    <footer class="pied-page">
+        <p class="logo logo-pied">LE PIED <span class="logo-rouge">BASQUE</span></p>
+        <ul class="liens-pied">
+            <li><a>Aide</a></li>
+            <li><a>Contact</a></li>
+            <li><a>Mentions légales</a></li>
+            <li><a>Réseaux sociaux</a></li>
+        </ul>
+    </footer>
+</body>
+
+</html>
