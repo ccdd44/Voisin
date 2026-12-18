@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <!-- gestion des accents -->
     <meta charset="UTF-8">
     <!-- zone d'affichage adaptée à la largeur de l'appareil (responsive) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- titre affiché dans l'onglet du navigateur -->
-    <title>Créer un compte – Le Pied Basque</title>
+    <title>Créer un compte - Le Pied Basque</title>
     <!-- polices Google Fonts de la charte graphique : Anton (titres) et Inter (textes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,11 +67,13 @@
             </ol>
         </nav>
 
+        <!-- bloc centré : titre, texte et formulaire -->
+        <div class="compte">
         <h1>Créer un compte</h1>
         <p>Renseignez vos informations pour ouvrir votre compte. Tous les champs sont obligatoires.</p>
         <br>
 
-        <form action="#" method="post">
+        <form action="personnaliserprofil.html" method="post">
             <p>
                 <label for="nom">Nom</label><br>
                 <input type="text" id="nom" name="nom" size="100" placeholder="Dupont" autocomplete="family-name" required>
@@ -88,6 +89,16 @@
                 <input type="email" id="email" name="email" size="100" placeholder="dupontjean@gmail.com" autocomplete="email" required>
             </p>
             <br>
+            <p>
+                <label for="mdp">Mot de passe</label><br>
+                <input type="password" id="mdp" name="mdp" size="100" autocomplete="new-password" required>
+            </p>
+            <br>
+            <p>
+                <label for="mdp-confirmation">Confirmer mot de passe</label><br>
+                <input type="password" id="mdp-confirmation" name="mdp-confirmation" size="100" autocomplete="new-password" required>
+            </p>
+            <br>
 
             <!-- on réutilise la classe du catalogue pour mettre les deux éléments sur une ligne -->
             <div class="resultats-entete">
@@ -95,6 +106,7 @@
                 <p>Déjà un compte ? <a href="#">Se connecter</a></p>
             </div>
         </form>
+        </div>
     </main>
 
     <!-- ===================================================== -->
